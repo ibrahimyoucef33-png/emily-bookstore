@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة إيميلي | كتب مختارة وتفاصيل دافئة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            lavender: {
+              50: '#FAF7FC',
+              100: '#F3ECF7',
+              200: '#E5D7EF',
+              300: '#D0B9E2',
+              400: '#A98BC8',
+              500: '#8E6CB3',
+              600: '#6E528B',
+              700: '#553E6D',
+              800: '#3D2B4F',
+              900: '#241830',
+              950: '#160E1F',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', sans-serif; }
+    .font-serif-ar { font-family: 'Amiri', serif; }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* حركات الشاشة الترحيبية */
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes featherFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-2deg); }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .splash-logo-anim {
+      animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .feather-anim {
+      animation: featherFloat 3.5s ease-in-out infinite;
+    }
+    .typing-cursor::after {
+      content: '|';
+      margin-right: 3px;
+      color: #A98BC8;
+      animation: cursorBlink 0.8s infinite;
+    }
+    .splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+  </style>
+</head>
+<body class="bg-lavender-100 text-lavender-900 dark:bg-lavender-950 dark:text-lavender-50 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ========================================== -->
+  <!-- الشاشة الترحيبية المتحركة (Splash Screen) -->
+  <!-- ========================================== -->
+  <div id="welcomeSplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-lavender-50 via-lavender-100 to-lavender-200 dark:from-lavender-950 dark:via-lavender-900 dark:to-lavender-950 px-6 text-center">
+    <!-- خلفية ضوئية ناعمة -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-lavender-400/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-lg mx-auto">
+      <!-- خروج الشعار -->
+      <div class="splash-logo-anim mb-6">
+        <div class="w-28 h-28 mx-auto rounded-3xl bg-white/85 dark:bg-lavender-900/90 border-2 border-lavender-300 dark:border-lavender-600 shadow-2xl flex items-center justify-center feather-anim">
+          <svg class="w-16 h-16 text-lavender-600 dark:text-lavender-300" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 60C32 53 20 50 10 52V20C20 18 32 21 40 28C48 21 60 18 70 20V52C60 50 48 53 40 60Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 28V60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 41C48 26 57 14 66 9C63 19 58 31 48 38L44 41Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h2 class="font-serif-ar text-4xl sm:text-5xl font-bold text-lavender-700 dark:text-lavender-200 mt-5">مكتبة إيميلي</h2>
+      </div>
+
+      <!-- النص المكتوب بحركة الآلة الكاتبة -->
+      <div class="min-h-[3.5rem] flex items-center justify-center">
+        <p id="splashTypedText" class="font-serif-ar text-xl sm:text-2xl text-lavender-800 dark:text-lavender-200 leading-relaxed typing-cursor"></p>
+      </div>
+
+      <!-- زخرفة سفلية -->
+      <div class="flex items-center justify-center gap-3 mt-6 text-lavender-400">
+        <span class="h-px w-14 bg-current"></span>
+        <span>❖</span>
+        <span class="h-px w-14 bg-current"></span>
+      </div>
+
+      <button onclick="dismissSplash()" class="mt-8 text-xs font-semibold text-lavender-600/80 dark:text-lavender-300/80 hover:text-lavender-800 dark:hover:text-white underline underline-offset-4 transition">
+        دخول المتجر مباشرة
+      </button>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="sticky top-0 z-40 bg-white/80 dark:bg-lavender-900/85 glass-card border-b border-lavender-200 dark:border-lavender-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-lavender-100 dark:bg-lavender-800 border border-lavender-300 dark:border-lavender-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8 text-lavender-600 dark:text-lavender-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 48C26 43 17 41 10 42V18C17 17 26 19 32 24C38 19 47 17 54 18V42C47 41 38 43 32 48Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 24V48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M35 33C38 22 45 12 52 8C50 16 46 25 38 31L35 33Z" fill="currentColor" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif-ar text-2xl sm:text-3xl font-bold text-lavender-600 dark:text-lavender-300 leading-none">مكتبة إيميلي</h1>
+          <p class="text-xs text-lavender-600/75 dark:text-lavender-300/75 mt-1">كتب مختارة وتفاصيل دافئة</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold">
+        <a href="#bio" class="hover:text-lavender-600 dark:hover:text-lavender-300 transition">عن إيميلي</a>
+        <a href="#books" class="hover:text-lavender-600 dark:hover:text-lavender-300 transition">الكتب المتوفرة</a>
+        <a href="#features" class="hover:text-lavender-600 dark:hover:text-lavender-300 transition">لماذا مكتبتنا؟</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggle" aria-label="تبديل المظهر" class="p-2.5 rounded-xl bg-lavender-100 dark:bg-lavender-800 text-lavender-700 dark:text-lavender-200 hover:bg-lavender-200 dark:hover:bg-lavender-700 transition">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-semibold text-sm shadow-md shadow-lavender-600/20 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">سلة الكتب</span>
+          <span id="cartBadge" class="px-2 py-0.5 text-xs rounded-full bg-white text-lavender-700 font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- قسم السيرة الذاتية والهوية في بداية المتجر -->
+  <!-- ========================================== -->
+  <section id="bio" class="relative overflow-hidden py-12 sm:py-16 border-b border-lavender-200 dark:border-lavender-800">
+    <div class="absolute inset-0 pointer-events-none opacity-45 dark:opacity-20">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-lavender-300 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-lavender-400 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-white/80 dark:bg-lavender-900/75 glass-card border border-lavender-300/80 dark:border-lavender-700 shadow-xl p-6 sm:p-10 md:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- بطاقة الشعار والهوية -->
+          <div class="md:col-span-5 flex flex-col items-center text-center p-6 rounded-2xl bg-lavender-50/90 dark:bg-lavender-950/70 border border-lavender-200 dark:border-lavender-800">
+            <div class="w-24 h-24 rounded-2xl bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-600 flex items-center justify-center shadow-md mb-4 feather-anim">
+              <svg class="w-14 h-14 text-lavender-600 dark:text-lavender-300" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 60C32 53 20 50 10 52V20C20 18 32 21 40 28C48 21 60 18 70 20V52C60 50 48 53 40 60Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M40 28V60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M44 41C48 26 57 14 66 9C63 19 58 31 48 38L44 41Z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h2 class="font-serif-ar text-3xl font-bold text-lavender-700 dark:text-lavender-200">مكتبة إيميلي</h2>
+            <p class="text-xs font-semibold text-lavender-500 dark:text-lavender-400 mt-1" dir="ltr">@em.ily.library</p>
+            <div class="flex items-center justify-center gap-2 my-3 text-lavender-400">
+              <span class="h-px w-10 bg-current"></span>
+              <span>✦</span>
+              <span class="h-px w-10 bg-current"></span>
+            </div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-lavender-200/70 dark:bg-lavender-800 text-lavender-700 dark:text-lavender-200 text-xs font-bold">
+              إيميلي • أكثر من مكتبة
+            </span>
+          </div>
+
+          <!-- السيرة الذاتية والنص الدافئ -->
+          <div class="md:col-span-7 text-center md:text-right space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lavender-100 dark:bg-lavender-800 text-lavender-700 dark:text-lavender-200 text-xs font-bold">
+              <span>📖 السيرة الذاتية للمكتبة</span>
+            </div>
+
+            <h3 class="font-serif-ar text-3xl sm:text-4xl font-bold text-lavender-800 dark:text-white leading-snug">
+              إيميلي... أكثر من مكتبة،<br class="hidden sm:inline" /> كتب مختارة وتفاصيل دافئة.
+            </h3>
+
+            <p class="text-sm sm:text-base text-lavender-800/85 dark:text-lavender-200/85 leading-relaxed">
+              في <strong>مكتبة إيميلي</strong> نؤمن أن الكتاب ليس مجرد أوراق تُقرأ، بل رفيق هادئ يترك أثراً دافئاً في الروح. ننتقي لك عناوين تحمل فكرة عميقة وقصة تستحق الاقتناء، ونُغلف كل طلب بعناية وحب ليصلك كهدية خاصة أينما كنت في ربوع الجزائر.
+            </p>
+
+            <!-- اقتباس أدبي متغير -->
+            <div class="p-4 rounded-2xl bg-lavender-50 dark:bg-lavender-950/60 border-r-4 border-lavender-500 text-right">
+              <p id="dailyQuote" class="font-serif-ar text-base sm:text-lg italic text-lavender-700 dark:text-lavender-200">
+                «بعض الكتب لا تُقرأ بالعين فحسب، بل تُسكن في القلب كأنها كُتبت لأجلنا.»
+              </p>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href="#books" class="px-6 py-3 rounded-2xl bg-lavender-600 hover:bg-lavender-700 text-white font-bold text-sm shadow-lg shadow-lavender-600/25 transition">
+                اكتشف الكتب المتوفرة
+              </a>
+              <a id="heroInstaLink" href="https://www.instagram.com/em.ily.library?cnvx=MXYyNXR5ZTRldGcxNg==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white dark:bg-lavender-900 hover:bg-lavender-50 dark:hover:bg-lavender-800 text-lavender-700 dark:text-lavender-200 font-bold text-sm border border-lavender-300 dark:border-lavender-700 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>زيارة صفحتنا على إنستغرام</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الكتب -->
+  <main id="books" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 flex-1 w-full">
+    <div class="text-center mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-lavender-500 dark:text-lavender-400">مختاراتنا لك</span>
+      <h3 class="font-serif-ar text-3xl sm:text-4xl font-bold text-lavender-700 dark:text-lavender-200 mt-1">رفّ الإصدارات المختارة</h3>
+      <p class="text-sm sm:text-base text-lavender-600/80 dark:text-lavender-300/80 mt-2">اضغط على الغلاف أو «التفاصيل» لقراءة نبذة الكتاب، أو أضفه مباشرة إلى سلتك</p>
+    </div>
+
+    <!-- شبكة الكتب -->
+    <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"></div>
+  </main>
+
+  <!-- قسم مميزات المكتبة -->
+  <section id="features" class="bg-white/60 dark:bg-lavender-900/40 border-y border-lavender-200 dark:border-lavender-800 py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+      <div class="p-6 rounded-2xl bg-white dark:bg-lavender-900 border border-lavender-200 dark:border-lavender-800 shadow-sm">
+        <div class="text-3xl mb-3">🎀</div>
+        <h4 class="font-bold text-lg text-lavender-700 dark:text-lavender-200 mb-1">تغليف بتفاصيل دافئة</h4>
+        <p class="text-sm text-lavender-600/80 dark:text-lavender-300/80">كل كتاب يُجهَّز بعناية فائقة ولمسة جمالية تليق بقارئ شغوف.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-lavender-900 border border-lavender-200 dark:border-lavender-800 shadow-sm">
+        <div class="text-3xl mb-3">🚚</div>
+        <h4 class="font-bold text-lg text-lavender-700 dark:text-lavender-200 mb-1">توصيل لـ 69 ولاية</h4>
+        <p class="text-sm text-lavender-600/80 dark:text-lavender-300/80">شحن سريع وآمن إلى باب المنزل أو مكتب التوصيل في جميع الولايات.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-lavender-900 border border-lavender-200 dark:border-lavender-800 shadow-sm">
+        <div class="text-3xl mb-3">💌</div>
+        <h4 class="font-bold text-lg text-lavender-700 dark:text-lavender-200 mb-1">طلب مباشر وسلس</h4>
+        <p class="text-sm text-lavender-600/80 dark:text-lavender-300/80">جهّز طلبيتك هنا وأرسلها بضغطة زر إلى رسائلنا على إنستغرام.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل -->
+  <footer class="py-8 text-center text-sm text-lavender-600/80 dark:text-lavender-300/75">
+    <p class="font-serif-ar text-2xl font-bold text-lavender-700 dark:text-lavender-200 mb-1">مكتبة إيميلي</p>
+    <p class="text-xs mb-2">إيميلي... أكثر من مكتبة، كتب مختارة وتفاصيل دافئة</p>
+    <p>جميع الحقوق محفوظة © <span id="year"></span> — <a href="https://www.instagram.com/em.ily.library?cnvx=MXYyNXR5ZTRldGcxNg==" target="_blank" rel="noopener noreferrer" class="underline hover:text-lavender-800 dark:hover:text-white">@em.ily.library</a></p>
+  </footer>
+
+  <!-- نافذة تفاصيل الكتاب -->
+  <div id="bookModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4">
+    <div class="bg-white dark:bg-lavender-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-lavender-200 dark:border-lavender-700 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeBookModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-lavender-100 dark:bg-lavender-800 flex items-center justify-center text-lavender-700 dark:text-lavender-200 hover:bg-lavender-200">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- القائمة الجانبية للسلة وإتمام الطلب -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50"></div>
+    <div class="relative mr-auto w-full max-w-md bg-white dark:bg-lavender-900 h-full shadow-2xl flex flex-col border-r border-lavender-200 dark:border-lavender-800">
+      <div class="p-5 border-b border-lavender-200 dark:border-lavender-800 flex items-center justify-between">
+        <h3 class="font-bold text-lg text-lavender-700 dark:text-lavender-200">سلة مشترياتك</h3>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-lavender-100 dark:bg-lavender-800 flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="cartItems" class="p-5 flex-1 overflow-y-auto space-y-4"></div>
+
+      <!-- نموذج معلومات الزبون -->
+      <div id="checkoutForm" class="p-5 border-t border-lavender-200 dark:border-lavender-800 bg-lavender-50 dark:bg-lavender-950/60 space-y-3 hidden">
+        <h4 class="font-bold text-sm text-lavender-700 dark:text-lavender-200">معلومات التوصيل</h4>
+        <input id="custName" type="text" placeholder="الاسم الكامل" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 text-sm focus:outline-none focus:border-lavender-500" />
+        <input id="custPhone" type="tel" placeholder="رقم الهاتف (مثال: 0550000000)" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 text-sm focus:outline-none focus:border-lavender-500" />
+        <select id="custWilaya" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 text-sm focus:outline-none focus:border-lavender-500">
+          <option value="">-- اختر الولاية (69 ولاية) --</option>
+        </select>
+        <select id="deliveryType" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 text-sm focus:outline-none focus:border-lavender-500">
+          <option value="توصيل للمنزل">توصيل إلى باب المنزل</option>
+          <option value="توصيل للمكتب (Stop Desk)">توصيل إلى مكتب الشحن (Stop Desk)</option>
+        </select>
+
+        <div class="flex items-center justify-between pt-2 text-base font-bold">
+          <span>المجموع الإجمالي:</span>
+          <span id="cartTotal" class="text-lavender-600 dark:text-lavender-300">0 دج</span>
+        </div>
+
+        <button onclick="sendOrderToInstagram()" class="w-full py-3 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-bold text-sm shadow-lg transition">
+          نسخ الطلب وفتح إنستغرام لإرساله
+        </button>
+        <p id="orderStatus" class="text-xs text-center text-emerald-600 dark:text-emerald-400 font-semibold hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // إعدادات المتجر وحساب إنستغرام
+    // ==========================================
+    const INSTAGRAM_USERNAME = "em.ily.library";
+    const INSTAGRAM_URL = "https://www.instagram.com/em.ily.library?cnvx=MXYyNXR5ZTRldGcxNg==";
+
+    // قائمة الكتب (ضع صورة الكتاب الحقيقية في نفس مجلد index.html بنفس الاسم المكتوب في حقل image)
+    const BOOKS_DATA = [
+      {
+        id: "book-1",
+        title: "المُتَمَرِّد X",
+        status: "available",
+        badge: "متوفر الآن",
+        price: 1500, // عدّل السعر هنا بالدينار الجزائري
+        currency: "دج",
+        image: "al-mutamarrid-x.jpg", // اسم ملف الصورة الحقيقية للكتاب عند رفعها في GitHub
+        coverType: "dark",
+        shortDesc: "عمل أدبي مشوّق يأخذك في رحلة عميقة بين التمرد والبحث عن الحقيقة.",
+        fullDesc: "كتاب «المُتَمَرِّد X» من الإصدارات المختارة بعناية في مكتبة إيميلي. يجمع بين السرد الأدبي المشوّق والأفكار العميقة التي تلامس الواقع وتدفع القارئ للتأمل في كل صفحة.",
+      },
+      {
+        id: "book-2",
+        title: "إصدار جديد (قريباً)",
+        status: "coming_soon",
+        badge: "يُضاف قريباً",
+        price: 0,
+        currency: "دج",
+        image: "book-2.jpg", // اسم ملف صورة الكتاب الثاني عند إضافته مستقبلاً
+        coverType: "light",
+        shortDesc: "نعمل حالياً على تجهيز تفاصيل هذا الكتاب لإضافته إلى رفوف مكتبة إيميلي.",
+        fullDesc: "سيتم الإعلان عن عنوان وتفاصيل وسعر هذا الكتاب قريباً جداً عبر حسابنا على إنستغرام وفي المتجر.",
+      }
+    ];
+
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح", "54 - عين قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة", "59 - آفلو", "60 - بريكة",
+      "61 - القنطرة", "62 - بئر العاتر", "63 - العريشة", "64 - قصر الشلالة", "65 - عين وسارة",
+      "66 - مسعد", "67 - قصر البخاري", "68 - بوسعادة", "69 - الأبيض سيدي الشيخ"
+    ];
+
+    let cart = [];
+
+    // تشغيل حركة الكتابة الترحيبية
+    function startWelcomeAnimation() {
+      const text = "إيميلي... أكثر من مكتبة، كتب مختارة وتفاصيل دافئة.";
+      const target = document.getElementById("splashTypedText");
+      let index = 0;
+
+      const typeInterval = setInterval(() => {
+        if (index < text.length) {
+          target.textContent += text.charAt(index);
+          index++;
+        } else {
+          clearInterval(typeInterval);
+          setTimeout(dismissSplash, 1400);
+        }
+      }, 55);
+    }
+
+    function dismissSplash() {
+      const splash = document.getElementById("welcomeSplash");
+      if (splash && !splash.classList.contains("splash-hide")) {
+        splash.classList.add("splash-hide");
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      startWelcomeAnimation();
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const wilayaSelect = document.getElementById("custWilaya");
+      WILAYAS.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = w;
+        wilayaSelect.appendChild(opt);
+      });
+
+      if (localStorage.getItem("emily_theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        const isDark = document.documentElement.classList.contains("dark");
+        localStorage.setItem("emily_theme", isDark ? "dark" : "light");
+      });
+
+      renderBooks();
+      updateCartUI();
+    });
+
+    function renderBooks() {
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = BOOKS_DATA.map(book => {
+        const isAvailable = book.status === "available";
+        const fallbackStyle = book.coverType === "dark"
+          ? "bg-gradient-to-br from-slate-900 via-zinc-900 to-stone-800 text-amber-200 border-amber-500/30"
+          : "bg-gradient-to-br from-lavender-100 via-purple-50 to-lavender-200 text-lavender-700 border-lavender-300";
+
+        return `
+          <div class="rounded-3xl bg-white dark:bg-lavender-900 border border-lavender-200 dark:border-lavender-800 overflow-hidden shadow-lg hover:shadow-xl transition flex flex-col">
+            <!-- حاوية صورة الكتاب الحقيقية (مع بديل أنيق إذا لم تُرفع الصورة بعد) -->
+            <div onclick="openBookModal('${book.id}')" class="relative h-80 p-5 flex items-center justify-center bg-lavender-50 dark:bg-lavender-950/70 border-b border-lavender-200 dark:border-lavender-800 cursor-pointer group overflow-hidden">
+              <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${isAvailable ? 'bg-emerald-600 text-white' : 'bg-lavender-200 text-lavender-800'}">
+                ${book.badge}
+              </span>
+
+              <!-- الصورة الحقيقية للكتاب -->
+              <img
+                src="${book.image}"
+                alt="غلاف كتاب ${book.title}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="h-64 w-auto max-w-full object-contain rounded-xl shadow-2xl group-hover:scale-105 transition-transform duration-300"
+              />
+
+              <!-- غلاف بديل يظهر فقط إذا لم تكن الصورة مرفوعة في المجلد بعد -->
+              <div style="display:none;" class="w-44 h-60 rounded-xl border-2 flex-col items-center justify-center p-4 text-center shadow-2xl ${fallbackStyle}">
+                <span class="text-xs opacity-75 mb-2">مكتبة إيميلي</span>
+                <h4 class="font-serif-ar text-2xl font-bold leading-snug">${book.title}</h4>
+                <span class="mt-4 text-xs opacity-70">❖</span>
+              </div>
+            </div>
+
+            <!-- تفاصيل الكتاب -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h4 class="font-bold text-xl text-lavender-900 dark:text-white">${book.title}</h4>
+                  ${isAvailable ? `<span class="font-extrabold text-lg text-lavender-600 dark:text-lavender-300">${book.price} ${book.currency}</span>` : ''}
+                </div>
+                <p class="text-sm text-lavender-700/80 dark:text-lavender-200/80 leading-relaxed mb-5">
+                  ${book.shortDesc}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick="openBookModal('${book.id}')" class="flex-1 py-2.5 px-4 rounded-xl border border-lavender-300 dark:border-lavender-700 text-lavender-700 dark:text-lavender-200 text-sm font-semibold hover:bg-lavender-50 dark:hover:bg-lavender-800 transition">
+                  التفاصيل
+                </button>
+                ${isAvailable ? `
+                  <button onclick="addToCart('${book.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-sm font-bold shadow-md transition">
+                    أضف للسلة
+                  </button>
+                ` : `
+                  <button disabled class="flex-1 py-2.5 px-4 rounded-xl bg-lavender-200 dark:bg-lavender-800 text-lavender-500 dark:text-lavender-400 text-sm font-bold cursor-not-allowed">
+                    قريباً
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBookModal(bookId) {
+      const book = BOOKS_DATA.find(b => b.id === bookId);
+      if (!book) return;
+      const isAvailable = book.status === "available";
+      document.getElementById("modalContent").innerHTML = `
+        <div class="text-center mb-4">
+          <img src="${book.image}" alt="${book.title}" onerror="this.style.display='none'" class="h-56 mx-auto rounded-xl shadow-lg mb-4 object-contain" />
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-lavender-100 dark:bg-lavender-800 text-lavender-700 dark:text-lavender-200 mb-2">${book.badge}</span>
+          <h3 class="font-serif-ar text-3xl font-bold text-lavender-800 dark:text-white">${book.title}</h3>
+          ${isAvailable ? `<p class="text-xl font-extrabold text-lavender-600 dark:text-lavender-300 mt-1">${book.price} ${book.currency}</p>` : ''}
+        </div>
+        <p class="text-sm sm:text-base text-lavender-800/85 dark:text-lavender-200/85 leading-relaxed mb-6 text-center">${book.fullDesc}</p>
+        ${isAvailable ? `
+          <button onclick="addToCart('${book.id}'); closeBookModal();" class="w-full py-3 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-bold shadow-lg transition">
+            إضافة الكتاب إلى السلة
+          </button>
+        ` : ''}
+      `;
+      const modal = document.getElementById("bookModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBookModal() {
+      const modal = document.getElementById("bookModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function addToCart(bookId) {
+      const book = BOOKS_DATA.find(b => b.id === bookId);
+      if (!book || book.status !== "available") return;
+      const existing = cart.find(item => item.id === bookId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...book, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(bookId, delta) {
+      const item = cart.find(i => i.id === bookId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== bookId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById("cartBadge");
+      const itemsContainer = document.getElementById("cartItems");
+      const checkoutForm = document.getElementById("checkoutForm");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalCount;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-16 text-lavender-500">
+            <p class="text-4xl mb-3">📖</p>
+            <p class="font-semibold">سلة الكتب فارغة حالياً</p>
+            <p class="text-xs mt-1">اختر كتاباً من القائمة لإضافته هنا</p>
+          </div>
+        `;
+        checkoutForm.classList.add("hidden");
+        return;
+      }
+
+      checkoutForm.classList.remove("hidden");
+      let totalAmount = 0;
+
+      itemsContainer.innerHTML = cart.map(item => {
+        totalAmount += item.price * item.qty;
+        return `
+          <div class="p-3.5 rounded-2xl bg-lavender-50 dark:bg-lavender-800/60 border border-lavender-200 dark:border-lavender-700 flex items-center justify-between gap-3">
+            <div>
+              <h5 class="font-bold text-sm text-lavender-900 dark:text-white">${item.title}</h5>
+              <p class="text-xs text-lavender-600 dark:text-lavender-300 mt-0.5">${item.price} دج × ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white dark:bg-lavender-900 border border-lavender-300 dark:border-lavender-700 font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `${totalAmount} دج`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    function sendOrderToInstagram() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const wilaya = document.getElementById("custWilaya").value;
+      const delivery = document.getElementById("deliveryType").value;
+      const statusEl = document.getElementById("orderStatus");
+
+      if (!name || !phone || !wilaya) {
+        alert("يرجى إدخال الاسم الكامل، رقم الهاتف، واختيار الولاية لإتمام الطلب.");
+        return;
+      }
+
+      const booksList = cart.map(i => `- ${i.title} (الكمية: ${i.qty}) = ${i.price * i.qty} دج`).join("\n");
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const message = `مرحباً مكتبة إيميلي 📚، أود طلب الكتب التالية:\n\n${booksList}\n\n💰 المجموع: ${total} دج (دون احتساب التوصيل)\n👤 الاسم: ${name}\n📱 الهاتف: ${phone}\n📍 الولاية: ${wilaya}\n🚚 نوع التوصيل: ${delivery}`;
+
+      navigator.clipboard.writeText(message).then(() => {
+        statusEl.textContent = "✅ تم نسخ تفاصيل طلبك! يتم الآن فتح إنستغرام (@em.ily.library) للصق الرسالة وإرسالها.";
+        statusEl.classList.remove("hidden");
+        setTimeout(() => {
+          window.open(`https://ig.me/m/${INSTAGRAM_USERNAME}`, "_blank");
+        }, 900);
+      }).catch(() => {
+        window.open(INSTAGRAM_URL, "_blank");
+      });
+    }
+  </script>
+</body>
+</html>
