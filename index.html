@@ -37,10 +37,12 @@ body{@apply bg-lavender-50 text-plum font-sans}
       <div><h1 class="font-extrabold text-lg sm:text-xl">مكتبة إيميلي</h1><p class="text-xs text-lavender-700" dir="ltr">@em.ily.library</p></div>
     </a>
     <div class="flex items-center gap-2">
-      <a href="#map-section" class="hidden sm:inline-flex px-3 py-1.5 rounded-full text-xs font-bold text-lavender-800 bg-lavender-100">🧭 خريطة الأركان</a>
-      <button onclick="toggleCart()" class="px-4 py-2 rounded-full bg-lavender-700 text-white text-sm font-bold">🛍️ السلة <span id="cart-count" class="inline-block px-2 rounded-full bg-white text-plum text-xs">0</span></button>
+      <button onclick="goSearch()" aria-label="بحث" class="w-9 h-9 rounded-full bg-lavender-100">🔍</button>
+<button onclick="toggleCart()" class="px-4 py-2 rounded-full bg-lavender-700 text-white text-sm font-bold">🛍️ السلة <span id="cart-count" class="inline-block px-2 rounded-full bg-white text-plum text-xs">0</span></button>
+      <button onclick="$id('menu').classList.toggle('hidden')" aria-label="القائمة" class="w-9 h-9 rounded-full bg-lavender-100 text-xl">☰</button>
     </div>
   </div>
+<nav id="menu" class="hidden max-w-5xl mx-auto px-4 pb-3"><a href="#top" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">الرئيسية</a><a href="#books-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">المتجر</a><a href="#cats-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">الأقسام</a><a href="#offers-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">العروض</a><a href="#about-section" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">من نحن</a><a href="#contact" onclick="this.parentNode.classList.add('hidden')" class="block py-2.5 border-t border-lavender-100 font-medium">اتصل بنا</a></nav>
 </header>
 
 <main id="top" class="flex-1">
@@ -61,6 +63,14 @@ body{@apply bg-lavender-50 text-plum font-sans}
   </div>
 </section>
 
+<div class="max-w-5xl mx-auto px-4 pt-8 space-y-4">
+  <input id="search" type="search" oninput="filterBooks()" placeholder="🔍 ابحث باسم الكتاب أو المؤلف..." aria-label="بحث" class="field !rounded-full !py-3.5">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3"><div class="card p-4 text-center"><div class="text-2xl">📍</div><p class="font-extrabold text-lg">69</p><p class="text-xs text-lavender-700">ولاية</p></div><div class="card p-4 text-center"><div class="text-2xl">🚚</div><p class="font-extrabold text-lg">منزل / مكتب</p><p class="text-xs text-lavender-700">خيارات التوصيل</p></div><div class="card p-4 text-center"><div class="text-2xl">🎀</div><p class="font-extrabold text-lg">تغليف دافئ</p><p class="text-xs text-lavender-700">لكل طلب</p></div><div class="card p-4 text-center"><div class="text-2xl">💌</div><p class="font-extrabold text-lg">بطاقة وفاصل</p><p class="text-xs text-lavender-700">مع طلبك</p></div></div>
+</div>
+<section id="cats-section" class="max-w-5xl mx-auto px-4 pt-10">
+  <h3 class="title mb-4">الأقسام</h3>
+  <div id="cat-grid" class="grid grid-cols-3 gap-3"></div>
+</section>
 <section id="map-section" class="max-w-5xl mx-auto px-4 py-10">
   <div class="text-center mb-6"><span class="kicker">تجوّل داخل المكتبة</span><h3 class="title">خريطة أركان المكتبة</h3></div>
   <div id="map-grid" class="grid sm:grid-cols-3 gap-4"></div>
@@ -70,7 +80,7 @@ body{@apply bg-lavender-50 text-plum font-sans}
   <span class="kicker">اختيارات مكتبة إيميلي</span><h3 class="title">الكتب المتوفرة</h3>
   <p class="text-xs text-lavender-800 mb-8">أضف الكتب إلى السلة ثم أكّد الطلبية عبر واتساب</p>
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-    <article class="card flex flex-col">
+    <article data-cats="الروايات" class="card flex flex-col">
       <div class="relative aspect-[3/4] bg-lavender-100 overflow-hidden">
         <img src="al-mutamarrid-x.jpg" alt="غلاف كتاب المُتَمَرِّد X" class="w-full h-full object-cover">
         <span class="absolute top-3 right-6 z-10 px-3 py-1 rounded-full bg-plum text-white text-xs font-bold">متوفر الآن</span>
@@ -88,6 +98,15 @@ body{@apply bg-lavender-50 text-plum font-sans}
   </div>
 </section>
 
+<div class="max-w-5xl mx-auto px-4 pb-6"><p id="no-result" class="hidden card p-6 text-center">هذا القسم أو العنوان غير متوفر حالياً. <a class="font-bold underline" href="https://wa.me/213556385792" target="_blank" rel="noopener">اطلبه منا عبر واتساب</a></p></div>
+<section id="offers-section" class="max-w-5xl mx-auto px-4 pb-10">
+  <h3 class="title mb-4">العروض</h3>
+  <p class="card p-6 text-center">لا توجد عروض حالياً. تابعنا على <a class="font-bold underline" href="https://instagram.com/em.ily.library" target="_blank" rel="noopener">إنستغرام</a> لتعرف جديدنا 🪻</p>
+</section>
+<section id="about-section" class="max-w-3xl mx-auto px-4 pb-10 text-center">
+  <h3 class="title mb-3">من نحن</h3>
+  <p class="leading-loose">مكتبة إيميلي مساحة هادئة لعشاق الكلمة، نختار فيها الكتب بعناية، ونغلّفها بشغف.</p>
+</section>
 <section id="packaging-section" class="bg-lavender-100/60 border-y border-lavender-200 py-14 px-4">
   <div class="max-w-5xl mx-auto text-center">
     <span class="kicker">جهة تغليفنا 🎀</span><h3 class="title">نُغلّف الكتاب كما لو كان هدية لأنفسنا</h3>
@@ -103,7 +122,7 @@ body{@apply bg-lavender-50 text-plum font-sans}
 </section>
 </main>
 
-<footer class="bg-plum text-lavender-100 py-8 px-4 text-center space-y-2">
+<footer id="contact" class="bg-plum text-lavender-100 py-8 px-4 text-center space-y-2">
   <p class="font-serif text-lg font-bold">مكتبة إيميلي</p>
   <p class="text-xs">كتب مختارة وتفاصيل دافئة • توصيل لـ 69 ولاية في الجزائر</p>
   <p class="text-xs"><a href="https://wa.me/213556385792" target="_blank" rel="noopener">واتساب: 0556 38 57 92</a> • <a href="https://instagram.com/em.ily.library" target="_blank" rel="noopener" dir="ltr">@em.ily.library</a></p>
@@ -209,6 +228,30 @@ function copyAndOrderInstagram() {
     setTimeout(open, 900);
   }).catch(open);
 }
+let category = '';
+function filterBooks() {
+  const q = $id('search').value.trim();
+  let shown = 0;
+  document.querySelectorAll('#books-section article').forEach(a => {
+    const ok = (!category || a.dataset.cats.split('،').includes(category)) && a.textContent.replace(/[\u064B-\u0652]/g,'').includes(q.replace(/[\u064B-\u0652]/g,''));
+    a.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  $id('no-result').classList.toggle('hidden', shown > 0);
+}
+function goSearch() { $id('search').scrollIntoView({block:'center'}); $id('search').focus({preventScroll:true}); }
+[['📖','الروايات'],['🕌','الكتب الإسلامية'],['<svg viewBox="0 0 64 56" class="w-16 h-14 mx-auto" role="img" aria-label="كوب فوق سجادة صغيرة"><path d="M8 38H56L62 50H2Z" fill="#a872d5"/><path d="M11 41H53M7 47H57" stroke="#fbf8fd" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M3 50v5M10 50v5M17 50v5M24 50v5M31 50v5M38 50v5M45 50v5M52 50v5M60 50v5" stroke="#743ca3" stroke-width="2"/><path d="M19 18H43V34Q43 43 31 43Q19 43 19 34Z" fill="#fff" stroke="#341a4a" stroke-width="2.5"/><path d="M43 22q9 0 8 7t-9 6" fill="none" stroke="#341a4a" stroke-width="2.5"/><path d="M26 13q-4-4 0-9M35 13q-4-4 0-9" fill="none" stroke="#8d50bf" stroke-width="2" stroke-linecap="round"/></svg>','سجاد الأكواب']].forEach(([icon,name]) => {
+  const b = document.createElement('button');
+  b.className = 'card p-3 text-center text-sm font-bold';
+  b.innerHTML = `<span class="block text-3xl mb-2">${icon}</span>${name}`;
+  b.onclick = () => {
+    category = category === name ? '' : name;
+    [...$id('cat-grid').children].forEach(c => c.classList.toggle('!bg-lavender-200', c === b && category !== ''));
+    filterBooks();
+    $id('books-section').scrollIntoView();
+  };
+  $id('cat-grid').appendChild(b);
+});
 renderCart();
 setTimeout(type, 400);
 </script>
